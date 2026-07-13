@@ -1,0 +1,46 @@
+/* AgentBadge.css */
+
+.agent-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px 3px 6px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid;
+  transition: all 0.2s ease;
+}
+
+.agent-badge__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Atlas — sky blue */
+.agent-badge--atlas {
+  color: var(--atlas-primary);
+  background: var(--atlas-bg);
+  border-color: rgba(56, 189, 248, 0.25);
+}
+.agent-badge--atlas .agent-badge__dot { background: var(--atlas-primary); }
+
+/* Nova — violet */
+.agent-badge--nova {
+  color: var(--nova-primary);
+  background: var(--nova-bg);
+  border-color: rgba(167, 139, 250, 0.25);
+}
+.agent-badge--nova .agent-badge__dot { background: var(--nova-primary); }
+
+/* Apex — emerald */
+.agent-badge--apex {
+  color: var(--apex-primary);
+  background: var(--apex-bg);
+  border-color: rgba(52, 211, 153, 0.25);
+}
+.agent-badge--apex .agent-badge__dot { background: var(--apex-primary); }

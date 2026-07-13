@@ -1,0 +1,231 @@
+/* App.css */
+
+/* ── Layout ───────────────────────────────────────────────────────────────── */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% -10%, rgba(56, 189, 248, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 80% 110%, rgba(167, 139, 250, 0.07) 0%, transparent 60%),
+    var(--bg-base);
+}
+
+/* ── Top bar ──────────────────────────────────────────────────────────────── */
+.app__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 62px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(8, 12, 20, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 10;
+}
+
+.app__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app__brand-logo {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.app__brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.app__brand-name {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: linear-gradient(135deg, #f0f4ff 30%, var(--nova-primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+
+.app__brand-sub {
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.app__topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Inject panel toggle */
+.inject-toggle {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.inject-toggle:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* ── Main content ─────────────────────────────────────────────────────────── */
+.app__content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  overflow: hidden;
+}
+
+/* ── Panels ───────────────────────────────────────────────────────────────── */
+.app__panel {
+  overflow: hidden;
+  position: relative;
+}
+
+.app__panel--left {
+  border-right: 1px solid var(--border-subtle);
+}
+
+/* ── Network hint ─────────────────────────────────────────────────────────── */
+.network-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.network-hint__text {
+  font-family: var(--font-mono);
+  color: var(--atlas-primary);
+}
+
+/* ── Inject drawer ────────────────────────────────────────────────────────── */
+.inject-drawer {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  max-width: 95vw;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-mid);
+  border-bottom: none;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: 20px 24px;
+  z-index: 100;
+  box-shadow: 0 -12px 40px rgba(0,0,0,0.5);
+  animation: fade-in-up 0.25s ease;
+}
+
+.inject-drawer__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.inject-drawer__textarea {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border-mid);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  resize: vertical;
+  min-height: 80px;
+  outline: none;
+  line-height: 1.55;
+  transition: border-color 0.2s;
+}
+.inject-drawer__textarea:focus {
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.inject-drawer__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* ── Auto-detect toggle button ─────────────────────────────────────────────── */
+.auto-detect-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+.auto-detect-toggle:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-mid);
+  color: var(--text-secondary);
+}
+
+/* ON state */
+.auto-detect-toggle--on {
+  border-color: rgba(52, 211, 153, 0.35);
+  background: rgba(52, 211, 153, 0.07);
+  color: #34d399;
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.12);
+}
+.auto-detect-toggle--on:hover {
+  background: rgba(52, 211, 153, 0.13);
+  border-color: rgba(52, 211, 153, 0.5);
+}
+
+/* Animated status dot */
+.auto-detect-toggle__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+.auto-detect-toggle--on .auto-detect-toggle__dot {
+  opacity: 1;
+  animation: adt-pulse 2s ease-in-out infinite;
+}
+
+@keyframes adt-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.5); }
+  50%       { box-shadow: 0 0 0 5px rgba(52, 211, 153, 0); }
+}
